@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6f42c1">
+<title>McMedia — Your world, your people</title>
+<style>
+:root{
+ --bg:#f2edfb;--paper:#fffdfd;--paper2:#f8f3ff;--ink:#241b35;--muted:#786c89;
+ --violet:#7041c4;--violet2:#9a72e5;--lilac:#e7dcfa;--line:#e5d9f3;
+ --green:#27856b;--shadow:0 12px 32px rgba(57,34,91,.08);--radius:22px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:88px}
+button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b99af0;outline-offset:2px}
+.app{max-width:1180px;margin:auto;padding:18px 20px 30px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#5425a5,#a17ce5);display:grid;place-items:center;color:white;font-weight:950;font-size:25px;box-shadow:0 8px 18px #7041c444}.brand-name{font-size:21px;font-weight:900;letter-spacing:-.7px}.brand-tag{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.header-right{display:flex;align-items:center;gap:9px}.search{width:min(34vw,280px);background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}.round-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--violet);font-size:18px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:18px;align-items:start}
+.sidebar,.rightbar{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.side-card,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.side-card{padding:13px}.side-label{font-size:10px;font-weight:850;letter-spacing:.13em;color:#9a8ba9;text-transform:uppercase;padding:8px 10px}
+.nav-item{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:14px;background:transparent;color:#625674;text-align:left;font-weight:720;margin:2px 0}.nav-item .nav-icon{width:25px;text-align:center;font-size:18px}.nav-item.active{background:#efe7fb;color:var(--violet)}.nav-item:hover{background:#f6f0ff}
+.main{min-width:0;display:flex;flex-direction:column;gap:15px}.welcome{padding:20px 22px;background:linear-gradient(115deg,#55309a,#8359ca 58%,#b69be8);border-radius:25px;color:white;position:relative;overflow:hidden;box-shadow:0 14px 28px #6840a52b}.welcome:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff30;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 55px #ffffff0c}.welcome h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0 0 7px;letter-spacing:-.8px}.welcome p{margin:0;color:#eee5ff;font-size:13px;max-width:440px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 1px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.subtle{color:var(--muted);font-size:12px}
+.quick-links{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick-link{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px 8px;text-align:center;color:var(--ink);box-shadow:var(--shadow);font-size:12px;font-weight:750}.quick-link span{display:block;font-size:21px;margin-bottom:5px}
+.story-row{display:flex;gap:10px;overflow:auto;padding:2px 1px 5px}.story{flex:0 0 104px;height:122px;border-radius:17px;padding:10px;background:linear-gradient(155deg,#cbb5f2,#7041c4);color:#fff;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #fff;box-shadow:var(--shadow);font-size:11px;font-weight:800}.story .story-avatar{width:37px;height:37px;border-radius:50%;border:2px solid white;background:#ffffff40;display:grid;place-items:center;font-size:18px}.story.add{background:#fff;color:var(--violet);border:1px dashed #a98bdc;align-items:center;justify-content:center;text-align:center}.story.add .story-avatar{background:#f0e7ff;border-color:#d7c5f3}
+.card{padding:16px}.composer{display:flex;gap:11px;align-items:flex-start}.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#7244c4,#b18be9);color:white;display:grid;place-items:center;overflow:hidden;flex:0 0 auto;font-weight:850}.avatar img,.profile-avatar img{width:100%;height:100%;object-fit:cover}.composer textarea{flex:1;min-width:0;border:0;background:#f8f4fc;border-radius:16px;padding:13px;resize:vertical;min-height:68px;color:var(--ink)}.composer-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}.tool-group{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#66547e;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:750}.btn:hover{background:#f6f0ff}.btn.primary{background:var(--violet);color:#fff;border-color:var(--violet)}.btn.soft{background:#f3edfc;color:var(--violet)}.btn.danger{color:#b73e63;background:#fff4f6}
+.file-label{display:inline-flex;align-items:center;gap:6px}.file-label input{display:none}.post{display:flex;flex-direction:column;gap:12px}.post-top{display:flex;align-items:center;gap:10px}.post-person{flex:1;min-width:0}.post-person strong{display:block;font-size:13px}.post-person small{font-size:11px;color:var(--muted)}.post-copy{font-size:14px;line-height:1.55;white-space:pre-wrap;margin:0}.post-image,.post-video{width:100%;max-height:440px;object-fit:cover;border-radius:16px;background:#eee}.post-stats{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding-bottom:10px;border-bottom:1px solid var(--line)}.post-actions{display:flex;gap:7px}.post-actions button{flex:1}.comment-list{display:grid;gap:7px}.comment{background:#f7f2fc;border-radius:12px;padding:9px 11px;font-size:12px}.comment-form{display:flex;gap:7px}.comment-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff}
+.right-card{padding:15px}.right-card h3{margin:0 0 12px;font-size:14px}.person-row{display:flex;align-items:center;gap:9px;margin:10px 0}.person-row .person-info{flex:1;font-size:12px}.person-row small{display:block;color:var(--muted)}.tiny-btn{border:0;background:#efe7fb;color:var(--violet);border-radius:10px;padding:7px 9px;font-weight:800;font-size:11px}.tip{font-size:12px;color:var(--muted);line-height:1.5}
+.page{display:none;flex-direction:column;gap:14px}.page.active{display:flex}.page-title{margin:0;font-size:22px;letter-spacing:-.6px}.profile-cover{height:190px;border-radius:22px;background:linear-gradient(120deg,#55309a,#9874d6 60%,#d3c0f2);position:relative;overflow:hidden;background-size:cover;background-position:center}.cover-edit{position:absolute;right:12px;top:12px}.profile-info{display:flex;align-items:end;gap:14px;margin-top:-48px;padding:0 18px 16px;position:relative}.profile-avatar{width:108px;height:108px;border-radius:30px;border:5px solid white;background:linear-gradient(145deg,#7041c4,#b18be9);display:grid;place-items:center;color:white;font-size:32px;font-weight:900;overflow:hidden;box-shadow:var(--shadow);position:relative}.profile-name{font-size:20px;font-weight:900}.profile-bio{font-size:12px;color:var(--muted);margin-top:3px}.profile-buttons{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}.profile-stats{display:flex;gap:24px;padding:0 18px 15px;color:var(--muted);font-size:12px}.profile-stats b{color:var(--ink)}.profile-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:750;color:#655477}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}.field textarea{min-height:80px;resize:vertical}.profile-edit-grid .full{grid-column:1/-1}.avatar-tools{display:flex;gap:8px;flex-wrap:wrap}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature{padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}.feature .big{font-size:25px}.feature b{display:block;margin:7px 0 4px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.bottom-nav{display:none;position:fixed;z-index:30;left:12px;right:12px;bottom:10px;background:#fffefaed;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #39225b25;padding:7px;backdrop-filter:blur(14px);justify-content:space-around}.bottom-nav button{border:0;background:transparent;color:#756887;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:750;padding:5px 9px;border-radius:13px;min-width:51px}.bottom-nav button span{font-size:19px;line-height:1}.bottom-nav button.active{background:#efe7fb;color:var(--violet)}.toast{position:fixed;z-index:60;left:50%;bottom:95px;transform:translateX(-50%);background:#291a40;color:#fff;border-radius:30px;padding:10px 15px;font-size:12px;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.modal{display:none;position:fixed;inset:0;z-index:50;background:#21143788;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:19px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0}.close{border:0;background:#f2ebfb;border-radius:10px;padding:7px 10px;color:var(--violet)}
+
+/* Violet inner-edge glow for photo and video posts */
+#posts .card:has(.post-image),
+#posts .card:has(.post-video),
+#profilePosts .card:has(.post-image),
+#profilePosts .card:has(.post-video) {
+  border: 1.5px solid #9a72e5;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 2px rgba(154, 114, 229, 0.22),
+    inset 0 0 16px rgba(112, 65, 196, 0.13),
+    0 0 13px rgba(112, 65, 196, 0.22),
+    0 10px 28px rgba(57, 34, 91, 0.10);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+#posts .card:has(.post-image):hover,
+#posts .card:has(.post-video):hover,
+#profilePosts .card:has(.post-image):hover,
+#profilePosts .card:has(.post-video):hover {
+  border-color: #8050ce;
+  box-shadow:
+    inset 0 0 0 2px rgba(154, 114, 229, 0.34),
+    inset 0 0 19px rgba(112, 65, 196, 0.18),
+    0 0 20px rgba(112, 65, 196, 0.32),
+    0 12px 32px rgba(57, 34, 91, 0.13);
+}
+
+@media(max-width:980px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:700px){body{padding-bottom:92px}.app{padding:12px 12px 20px}.header{margin-bottom:13px}.search{width:38vw}.layout{display:block}.sidebar{display:none}.bottom-nav{display:flex}.welcome{padding:18px}.quick-links{grid-template-columns:repeat(4,1fr)}.card{padding:13px}.profile-cover{height:145px}.profile-info{align-items:center;flex-wrap:wrap;margin-top:-38px;padding:0 12px 12px}.profile-avatar{width:84px;height:84px;border-radius:24px}.profile-buttons{margin-left:0;width:100%}.profile-stats{padding-left:12px}.profile-edit-grid{grid-template-columns:1fr}.profile-edit-grid .full{grid-column:auto}}
+@media(max-width:390px){.brand-tag{display:none}.brand-name{font-size:19px}.round-btn{width:38px;height:38px}.search{padding:10px;width:34vw}.quick-link{font-size:10px;padding:11px 4px}.bottom-nav button{min-width:45px;padding:5px 6px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="header">
+  <div class="brand"><div class="brand-mark">M</div><div><div class="brand-name">McMedia</div><div class="brand-tag">Your world, your people</div></div></div>
+  <div class="header-right"><input class="search" id="searchInput" placeholder="Search McMedia…" aria-label="Search"><button class="round-btn" id="alertsBtn" title="Notifications">♧</button><button class="round-btn" id="headerProfile" title="Profile">◉</button></div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="side-card">
+    <div class="side-label">Workspace</div>
+    <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+    <button class="nav-item" data-page="discover"><span class="nav-icon">✧</span>Discover</button>
+    <button class="nav-item" data-page="messages"><span class="nav-icon">▤</span>Messages</button>
+    <button class="nav-item" data-page="profile"><span class="nav-icon">◉</span>My profile</button>
+    <div class="side-label">Community</div>
+    <button class="nav-item" data-page="groups"><span class="nav-icon">♧</span>Groups</button>
+    <button class="nav-item" data-page="shop"><span class="nav-icon">◇</span>Marketplace</button>
+    <button class="nav-item" data-page="charity"><span class="nav-icon">♡</span>Charity</button>
+    <button class="nav-item" data-page="wallet"><span class="nav-icon">▣</span>Wallet</button>
+    <div class="side-label">Personal</div>
+    <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+   </div>
+   <div class="side-card"><div class="side-label">Your space</div><p class="tip">A calmer place to share ideas, celebrate moments, and stay close to your community.</p></div>
+  </aside>
+  <main class="main">
+   <section class="page active" id="page-home">
+    <div class="welcome"><h1>A little more connected.</h1><p>Welcome to McMedia — a fresh space for your stories, people, and everyday discoveries.</p></div>
+    <div class="quick-links">
+     <button class="quick-link" data-page="discover"><span>✧</span>Discover</button><button class="quick-link" data-page="groups"><span>♧</span>Groups</button><button class="quick-link" data-page="shop"><span>◇</span>Marketplace</button><button class="quick-link" data-page="charity"><span>♡</span>Give back</button>
+    </div>
+    <div><div class="section-head"><h2>Moments around you</h2><span class="subtle">Stories</span></div><div class="story-row"><button class="story add" id="addStory"><span class="story-avatar">＋</span><span>Add your moment</span></button><div class="story"><span class="story-avatar">🌿</span><span>Maria's day</span></div><div class="story"><span class="story-avatar">☀️</span><span>Weekend light</span></div><div class="story"><span class="story-avatar">🎨</span><span>Creative corner</span></div><div class="story"><span class="story-avatar">🏝️</span><span>Island life</span></div></div></div>
+    <div class="card">
+     <div class="composer"><div class="avatar" id="composerAvatar">N</div><textarea id="postText" placeholder="What would you like to share today?"></textarea></div>
+     <div class="composer-tools"><div class="tool-group"><label class="btn file-label">▧ Photo<input id="photoInput" type="file" accept="image/*"></label><label class="btn file-label">▷ Video<input id="videoInput" type="file" accept="video/*"></label><button class="btn" id="moodBtn">☼ Mood</button></div><button class="btn primary" id="publishBtn">Share post ↗</button></div><div class="subtle" id="fileStatus" style="margin-top:8px">Share a thought, photo, or video with your community.</div>
+    </div>
+    <div class="section-head"><h2>Your community</h2><span class="subtle">Recent posts</span></div><div id="posts"></div>
+   </section>
+   <section class="page" id="page-discover"><h1 class="page-title">Discover</h1><p class="subtle">Find fresh ideas and communities to explore.</p><div class="feature-grid"><div class="feature"><div class="big">🎨</div><b>Creative corner</b><p>Art, ideas, and inspiration from members.</p></div><div class="feature"><div class="big">🌱</div><b>Local community</b><p>Connect with people and activities nearby.</p></div><div class="feature"><div class="big">📷</div><b>Photography</b><p>Moments and stories told through images.</p></div><div class="feature"><div class="big">✈️</div><b>Travel notes</b><p>Discover places through community posts.</p></div></div></section>
+   <section class="page" id="page-messages"><h1 class="page-title">Messages</h1><div class="card"><div class="empty">Your conversations will appear here when messaging is connected to your McMedia account.</div></div></section>
+   <section class="page" id="page-profile">
+    <h1 class="page-title">My profile</h1>
+    <div class="card" style="padding:0;overflow:hidden">
+     <div class="profile-cover" id="coverPreview"><button class="btn cover-edit" id="coverUploadBtn">＋ Change cover</button></div>
+     <div class="profile-info"><div class="profile-avatar" id="profileAvatar">N</div><div><div class="profile-name" id="profileName">Netizen</div><div class="profile-bio" id="profileBio">Making connections, one moment at a time.</div></div><div class="profile-buttons"><button class="btn primary" id="editProfileBtn">Edit profile</button><button class="btn" id="avatarUploadBtn">Change photo</button></div></div>
+     <div class="profile-stats"><span><b id="postCount">0</b> posts</span><span><b>0</b> followers</span><span><b>0</b> following</span></div>
+    </div>
+    <div class="section-head"><h2>Your posts</h2></div><div id="profilePosts"></div>
+   </section>
+   <section class="page" id="page-groups"><h1 class="page-title">Groups</h1><div class="feature-grid"><div class="feature"><div class="big">🌸</div><b>Everyday Inspiration</b><p>Share small wins and positive ideas.</p><button class="btn soft" onclick="notify('Group membership will be connected in the next stage.')">View group</button></div><div class="feature"><div class="big">📸</div><b>Photo Circle</b><p>A place for photography lovers.</p><button class="btn soft" onclick="notify('Group membership will be connected in the next stage.')">View group</button></div></div></section>
+   <section class="page" id="page-shop"><h1 class="page-title">Marketplace</h1><div class="card"><h3>Discover local finds</h3><p class="tip">A community marketplace for creators and small businesses. Seller listings and secure checkout can be connected later.</p><button class="btn primary" onclick="notify('Marketplace tools are coming in the next development stage.')">Explore marketplace</button></div></section>
+   <section class="page" id="page-charity"><h1 class="page-title">Charity</h1><div class="card"><h3>Good things grow together.</h3><p class="tip">Explore community causes and support meaningful projects. This preview does not process donations.</p><div style="height:9px;border-radius:20px;background:#eee5f8;margin:15px 0;overflow:hidden"><div style="height:100%;width:58%;background:linear-gradient(90deg,#7041c4,#b69be8)"></div></div><span class="subtle">Sample campaign progress · 58%</span></div></section>
+   <section class="page" id="page-wallet"><h1 class="page-title">Wallet</h1><div class="card"><span class="subtle">Available balance</span><div style="font-size:32px;font-weight:900;color:var(--violet);margin:8px 0">₱0.00</div><p class="tip">Your wallet preview. No real funds or payments are handled in this version.</p></div></section>
+   <section class="page" id="page-settings"><h1 class="page-title">Settings</h1><div class="card"><h3>Appearance</h3><p class="tip">McMedia is using its lavender light theme. More appearance controls can be added later.</p><h3>Account</h3><button class="btn" id="settingsEditProfile">Edit profile details</button></div></section>
+   <section class="page" id="page-notifications"><h1 class="page-title">Notifications</h1><div class="card"><div class="empty">You're all caught up. New activity will appear here.</div></div></section>
+  </main>
+  <aside class="rightbar">
+   <div class="side-card right-card"><h3>Your profile</h3><div class="person-row"><div class="avatar" id="miniAvatar">N</div><div class="person-info"><b id="miniName">Netizen</b><small>View your profile</small></div><button class="tiny-btn" data-page="profile">Open</button></div></div>
+   <div class="side-card right-card"><h3>People to discover</h3><div class="person-row"><div class="avatar">M</div><div class="person-info"><b>Maria S.</b><small>Creative community</small></div><button class="tiny-btn" onclick="notify('Friend discovery will be connected later.')">Connect</button></div><div class="person-row"><div class="avatar">J</div><div class="person-info"><b>John D.</b><small>Travel community</small></div><button class="tiny-btn" onclick="notify('Friend discovery will be connected later.')">Connect</button></div></div>
+   <div class="side-card right-card"><h3>A McMedia note</h3><p class="tip">Be kind, stay curious, and make this space better with every post.</p></div>
+  </aside>
+ </div>
+</div>
+<nav class="bottom-nav" aria-label="Mobile navigation"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="discover"><span>✧</span>Discover</button><button id="mobileCreate"><span>＋</span>Create</button><button data-page="messages"><span>▤</span>Messages</button><button data-page="profile"><span>◉</span>Profile</button></nav>
+<input type="file" id="avatarFile" accept="image/*" hidden><input type="file" id="coverFile" accept="image/*" hidden>
+<div class="modal" id="editModal"><div class="modal-box"><div class="modal-head"><h3>Edit your profile</h3><button class="close" id="closeEdit">✕</button></div><div class="profile-edit-grid"><label class="field full">Display name<input id="editName" maxlength="40" placeholder="Your name"></label><label class="field full">About you<textarea id="editBio" maxlength="180" placeholder="A short introduction…"></textarea></label><label class="field">Location<input id="editLocation" maxlength="60" placeholder="City or region"></label><label class="field">Website<input id="editWebsite" maxlength="100" placeholder="https://…"></label></div><div class="avatar-tools" style="margin-top:14px"><button class="btn" id="modalAvatarBtn">Upload profile picture</button><button class="btn" id="modalCoverBtn">Upload cover photo</button></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" id="cancelEdit">Cancel</button><button class="btn primary" id="saveProfile">Save changes</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='mcmedia_v2_profile',POSTKEY='mcmedia_v2_posts';
+let profile=JSON.parse(localStorage.getItem(KEY)||'{}');
+profile.name=profile.name||'Netizen';profile.bio=profile.bio||'Making connections, one moment at a time.';profile.location=profile.location||'';profile.website=profile.website||'';
+let posts=JSON.parse(localStorage.getItem(POSTKEY)||'[]'),pendingMedia=null,pendingType='';
+function persistProfile(){localStorage.setItem(KEY,JSON.stringify(profile))}
+function persistPosts(){localStorage.setItem(POSTKEY,JSON.stringify(posts))}
+function notify(message){const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(window.mcToast);window.mcToast=setTimeout(()=>t.classList.remove('show'),2400)}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function avatarMarkup(){return profile.avatar?`<img src="${profile.avatar}" alt="Profile picture">`:escapeHTML(profile.name.charAt(0).toUpperCase())}
+function refreshProfile(){
+ $('#profileName').textContent=profile.name;$('#profileBio').textContent=profile.bio;
+ $('#profileAvatar').innerHTML=avatarMarkup();$('#composerAvatar').innerHTML=avatarMarkup();$('#miniAvatar').innerHTML=avatarMarkup();$('#miniName').textContent=profile.name;
+ $('#postCount').textContent=posts.length;
+ if(profile.cover)$('#coverPreview').style.backgroundImage=`url("${profile.cover}")`;
+}
+function showPage(name){
+ $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+ $$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ if(name==='profile')renderPosts('profilePosts',true);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('#headerProfile').onclick=()=>showPage('profile');$('#alertsBtn').onclick=()=>showPage('notifications');
+$('#mobileCreate').onclick=()=>{showPage('home');$('#postText').focus()};
+$('#addStory').onclick=()=>notify('Story publishing can be added with your online account.');
+$('#moodBtn').onclick=()=>{$('#postText').value+=($('#postText').value?' ':'')+'✨ Feeling inspired';$('#postText').focus()};
+function readImage(file,callback){if(!file||!file.type.startsWith('image/')){notify('Please choose an image file.');return}if(file.size>5*1024*1024){notify('Please choose an image under 5 MB.');return}const reader=new FileReader();reader.onload=()=>callback(reader.result);reader.readAsDataURL(file)}
+function uploadAvatar(file){readImage(file,data=>{profile.avatar=data;persistProfile();refreshProfile();notify('Profile picture updated')})}
+function uploadCover(file){readImage(file,data=>{profile.cover=data;persistProfile();refreshProfile();notify('Cover photo updated')})}
+$('#avatarUploadBtn').onclick=$('#modalAvatarBtn').onclick=()=>$('#avatarFile').click();
+$('#coverUploadBtn').onclick=$('#modalCoverBtn').onclick=()=>$('#coverFile').click();
+$('#avatarFile').onchange=e=>{uploadAvatar(e.target.files[0]);e.target.value=''};
+$('#coverFile').onchange=e=>{uploadCover(e.target.files[0]);e.target.value=''};
+function openEditor(){$('#editName').value=profile.name;$('#editBio').value=profile.bio;$('#editLocation').value=profile.location;$('#editWebsite').value=profile.website;$('#editModal').classList.add('open')}
+$('#editProfileBtn').onclick=$('#settingsEditProfile').onclick=openEditor;
+function closeEditor(){$('#editModal').classList.remove('open')}
+$('#closeEdit').onclick=$('#cancelEdit').onclick=closeEditor;
+$('#editModal').onclick=e=>{if(e.target.id==='editModal')closeEditor()};
+$('#saveProfile').onclick=()=>{const name=$('#editName').value.trim();if(!name){notify('Please enter your display name.');return}profile.name=name;profile.bio=$('#editBio').value.trim();profile.location=$('#editLocation').value.trim();profile.website=$('#editWebsite').value.trim();persistProfile();refreshProfile();closeEditor();notify('Profile details saved')};
+$('#photoInput').onchange=e=>selectMedia(e.target.files[0],'image');
+$('#videoInput').onchange=e=>selectMedia(e.target.files[0],'video');
+function selectMedia(file,type){if(!file)return;if(file.size>30*1024*1024){notify('Please choose a file under 30 MB.');return}pendingMedia=URL.createObjectURL(file);pendingType=type;$('#fileStatus').textContent='Selected '+file.name}
+$('#publishBtn').onclick=()=>{const text=$('#postText').value.trim();if(!text&&!pendingMedia){notify('Write a post or choose a photo/video first.');return}
+ posts.unshift({id:Date.now(),name:profile.name,avatar:profile.avatar||'',text,media:pendingMedia||'',type:pendingType,likes:0,liked:false,comments:[],created:new Date().toISOString()});
+ // Posts are stored locally in this demo. Media object URLs last only for this browser session.
+ persistPosts();$('#postText').value='';pendingMedia=null;pendingType='';$('#photoInput').value='';$('#videoInput').value='';$('#fileStatus').textContent='Share a thought, photo, or video with your community.';renderPosts();refreshProfile();notify('Post added to your McMedia feed')};
+function renderPosts(target='posts',profileOnly=false){const host=$('#'+target);const list=profileOnly?posts.filter(p=>p.name===profile.name):posts;if(!list.length){host.innerHTML='<div class="card empty">Nothing here yet. Your next story starts with a post. 💜</div>';return}
+ host.innerHTML=list.map(p=>`<article class="card post" data-post="${p.id}"><div class="post-top"><div class="avatar">${p.avatar?`<img src="${p.avatar}" alt="">`:escapeHTML((p.name||'N')[0])}</div><div class="post-person"><strong>${escapeHTML(p.name)}</strong><small>McMedia member · Public</small></div><button class="btn" data-remove="${p.id}" title="Delete post">•••</button></div>${p.text?`<p class="post-copy">${escapeHTML(p.text)}</p>`:''}${p.media?(p.type==='video'?`<video class="post-video" controls src="${p.media}"></video>`:`<img class="post-image" src="${p.media}" alt="Post attachment">`):''}<div class="post-stats"><span>💜 ${p.likes||0} reactions</span><span>${(p.comments||[]).length} comments</span></div><div class="post-actions"><button class="btn ${p.liked?'primary':''}" data-like="${p.id}">${p.liked?'♥ Loved':'♡ Love'}</button><button class="btn" data-focus="${p.id}">▢ Comment</button><button class="btn" data-share="${p.id}">↗ Share</button></div><div class="comment-list">${(p.comments||[]).map(c=>`<div class="comment"><b>${escapeHTML(c.name)}:</b> ${escapeHTML(c.text)}</div>`).join('')}<form class="comment-form" data-comment="${p.id}"><input name="comment" placeholder="Add to the conversation…" required><button class="btn soft">Send</button></form></div></article>`).join('')}
+document.addEventListener('click',e=>{const like=e.target.closest('[data-like]');if(like){const p=posts.find(x=>x.id==like.dataset.like);if(p){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);persistPosts();renderPosts();if($('#page-profile').classList.contains('active'))renderPosts('profilePosts',true)}return}
+ const focus=e.target.closest('[data-focus]');if(focus){focus.closest('.post').querySelector('input[name=comment]').focus();return}
+ const remove=e.target.closest('[data-remove]');if(remove){const id=Number(remove.dataset.remove);if(confirm('Delete this post from this browser?')){posts=posts.filter(p=>p.id!==id);persistPosts();renderPosts();renderPosts('profilePosts',true);refreshProfile();notify('Post deleted')}return}
+ const share=e.target.closest('[data-share]');if(share){const p=posts.find(x=>x.id==share.dataset.share);const text=`${p.name} on McMedia: ${p.text}`;if(navigator.share)navigator.share({title:'McMedia',text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>notify('Post text copied'));else notify('Sharing is not supported in this browser')}
+});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-comment]')){e.preventDefault();const p=posts.find(x=>x.id==e.target.dataset.comment);const value=new FormData(e.target).get('comment').trim();if(value){p.comments=p.comments||[];p.comments.push({name:profile.name,text:value});persistPosts();renderPosts();if($('#page-profile').classList.contains('active'))renderPosts('profilePosts',true)}}});
+$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim().toLowerCase();const found=posts.filter(p=>(p.text||'').toLowerCase().includes(q)||p.name.toLowerCase().includes(q));showPage('home');$('#posts').innerHTML=found.length?'<div class="section-head"><h2>Search results</h2></div>':'';if(found.length){const old=posts;posts=found;renderPosts();posts=old}else $('#posts').innerHTML='<div class="card empty">No matching posts found.</div>'}});
+refreshProfile();renderPosts();
+</script>
+</body>
+</html>
